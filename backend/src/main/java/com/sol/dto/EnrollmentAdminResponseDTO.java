@@ -1,0 +1,68 @@
+package com.sol.dto;
+
+import com.sol.entity.EnrollmentStatus;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record EnrollmentAdminResponseDTO(
+        UUID enrollmentId,
+        UUID userId,
+        String userName,
+        String userEmail,
+        UUID participantProfileId,
+        String participantPhone,
+        String participantCpf,
+        String participantCity,
+        String participantBusinessSegment,
+        String participantCompanyName,
+        String participantCnpj,
+        UUID courseId,
+        String courseTitle,
+        EnrollmentStatus status,
+        LocalDateTime dataInscricao,
+        Boolean questionnaireAnswered,
+        String estadoCivil,
+        String racaCor,
+        Boolean possuiDeficiencia,
+        String qualDeficiencia,
+        String bairroMunicipio,
+        Integer quantidadeFilhosDependentes,
+        String zonaResidencia,
+        String grauEscolaridade,
+        Boolean fezCursoCapacitacao,
+        String cursosCapacitacao,
+        Boolean participouProgramaEmpreendedorismo,
+        String qualPrograma,
+        BigDecimal rendaMensalIndividual,
+        BigDecimal rendaMensalFamiliar,
+        String fontesRenda,
+        String tipoMoradia,
+        String acessosCasa,
+        String areaNegocio,
+        String tempoNegocio,
+        Boolean negocioFormalizado,
+        Integer quantidadePessoasTrabalham,
+        BigDecimal faturamentoMensal,
+        Boolean recebeuApoioFinanceiro,
+        Boolean dificuldadeCredito,
+        String quaisDificuldadesCredito,
+        Boolean fezInvestimentoNegocio,
+        String acessoTecnologia,
+        Boolean usaRedesSociais,
+        String redesSociaisUtilizadas,
+        Boolean participaAssociacao,
+        Boolean recebeApoioFamiliaComunidade,
+        Boolean acreditaRedeApoio,
+        String principaisDificuldades,
+        String oportunidadesCrescimento,
+        String expectativasPrograma,
+        Boolean rendaOuQualidadeMelhorou,
+        Boolean geraEmpregos,
+        Boolean sofreuPreconceitoGenero,
+        String divisaoTempoTarefasNegocio,
+        String sentimentoAposProjeto,
+        Boolean aceiteLgpdQuestionnaire
+) {
+}

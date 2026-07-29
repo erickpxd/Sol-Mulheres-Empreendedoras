@@ -1,0 +1,55 @@
+package com.sol.dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record SocioEconomicQuestionnaireResponseDTO(
+        UUID id,
+        UUID enrollmentId,
+        String estadoCivil,
+        String racaCor,
+        String comunidadeTradicional,
+        Boolean possuiDeficiencia,
+        String qualDeficiencia,
+        String bairroMunicipio,
+        Integer quantidadeFilhosDependentes,
+        String zonaResidencia,
+        String grauEscolaridade,
+        Boolean fezCursoCapacitacao,
+        String cursosCapacitacao,
+        Boolean participouProgramaEmpreendedorismo,
+        String qualPrograma,
+        BigDecimal rendaMensalIndividual,
+        BigDecimal rendaMensalFamiliar,
+        String fontesRenda,
+        String tipoMoradia,
+        String acessosCasa,
+        String areaNegocio,
+        String tempoNegocio,
+        Boolean negocioFormalizado,
+        Integer quantidadePessoasTrabalham,
+        BigDecimal faturamentoMensal,
+        Boolean recebeuApoioFinanceiro,
+        Boolean dificuldadeCredito,
+        String quaisDificuldadesCredito,
+        Boolean fezInvestimentoNegocio,
+        String acessoTecnologia,
+        Boolean usaRedesSociais,
+        String redesSociaisUtilizadas,
+        Boolean participaAssociacao,
+        Boolean recebeApoioFamiliaComunidade,
+        Boolean acreditaRedeApoio,
+        String principaisDificuldades,
+        String oportunidadesCrescimento,
+        String expectativasPrograma,
+        Boolean rendaOuQualidadeMelhorou,
+        Boolean geraEmpregos,
+        Boolean sofreuPreconceitoGenero,
+        String divisaoTempoTarefasNegocio,
+        String sentimentoAposProjeto,
+        Boolean aceiteLgpd,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt
+) {
+}
