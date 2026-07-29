@@ -193,22 +193,6 @@ A documentação Swagger estará acessível em `http://localhost:8080/swagger-ui
 
 ## 🤝 Contribuição
 
-Contribuições são bem-vindas!
-
-```bash
-# 1. Faça um fork do projeto
-# 2. Crie sua branch
-git checkout -b feature/nova-funcionalidade
-
-# 3. Commit suas alterações
-git commit -m "feat: descrição da funcionalidade"
-
-# 4. Envie para a branch
-git push origin feature/nova-funcionalidade
-
-# 5. Abra um Pull Request
-```
-
 > Por favor, siga o padrão de commits [Conventional Commits](https://www.conventionalcommits.org/pt-br/) e garanta que os testes estejam passando antes de abrir o PR.
 
 ---
@@ -223,7 +207,7 @@ ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 14724:2011**: Informaç�
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT. Sinta-se livre para usar e adaptar conforme necessário.
+Este projeto está sob a licença MIT.
 
 ---
 
