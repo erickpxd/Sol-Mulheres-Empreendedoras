@@ -85,6 +85,7 @@ public class EnrollmentService {
         return toResponse(enrollmentRepository.save(enrollment));
     }
 
+    @Transactional(readOnly = true)
     public Page<EnrollmentAdminResponseDTO> findAdminEnrollments(
             EnrollmentStatus status,
             UUID courseId,
@@ -99,6 +100,7 @@ public class EnrollmentService {
                 .map(this::toAdminResponse);
     }
 
+    @Transactional(readOnly = true)
     public byte[] exportAdminEnrollments(UUID courseId, EnrollmentStatus status, String search) {
         courseService.findEntityById(courseId);
 

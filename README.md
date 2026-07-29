@@ -1,214 +1,197 @@
-# 🌟 Plataforma Empreendedora Sol
+# Plataforma Empreendedora SOL
 
-> Plataforma web para divulgação, gestão de cursos presenciais e monitoramento de impacto social voltada ao empreendedorismo feminino.
+Backend da plataforma SOL, uma API para divulgacao de cursos, inscricao de mulheres empreendedoras, questionario socioeconomico e gestao administrativa.
 
----
+Este checkout contem o backend Spring Boot, migrations Flyway, Docker Compose com PostgreSQL e uma collection Postman automatizada para validar o fluxo principal.
 
-## 📋 Sobre o Projeto
+## Stack
 
-A **Plataforma Empreendedora Sol** é um sistema web desenvolvido para centralizar a divulgação e o gerenciamento de cursos presenciais voltados a mulheres empreendedoras.
+- Java 21
+- Spring Boot 3
+- Spring Security + JWT
+- Spring Data JPA
+- PostgreSQL 15
+- Flyway
+- Swagger / OpenAPI
+- Docker / Docker Compose
+- Postman / Newman
 
-A plataforma atende dois perfis principais:
+## Rodar com Docker
 
-- **Participantes** — visualizam cursos disponíveis, criam conta e realizam inscrições online.
-- **Administradores** — gerenciam cursos, inscrições, controle de presença e acompanham indicadores sociais e operacionais via dashboard.
+Pre-requisitos:
 
----
+- Docker
+- Docker Compose
 
-## 🚀 Funcionalidades
-
-### Área Pública
-- Página institucional com cursos em destaque e indicadores do projeto
-- Listagem de cursos com filtros
-- Detalhes do curso (título, descrição, local, data, horário, vagas)
-- Cadastro de participante e inscrição online
-
-### Área Administrativa
-- CRUD completo de cursos (criar, editar, publicar, cancelar)
-- Controle de vagas e lista de espera
-- Gestão de participantes e dados socioeconômicos
-- Aprovação e acompanhamento de inscrições
-- Registro de presença e histórico de participação
-- Dashboard com indicadores: total de participantes, inscrições por curso, presença, escolaridade, renda, segmentos de negócio e bairros atendidos
-
----
-
-## 🛠️ Stack Tecnológica
-
-### Frontend
-| Tecnologia | Descrição |
-|---|---|
-| [Next.js](https://nextjs.org/) | Framework React com SSR e roteamento |
-| [React](https://react.dev/) | Biblioteca de interface |
-| [Tailwind CSS](https://tailwindcss.com/) | Estilização utilitária |
-
-### Backend
-| Tecnologia | Descrição |
-|---|---|
-| [Java](https://www.java.com/) | Linguagem principal |
-| [Spring Boot](https://spring.io/projects/spring-boot) | Framework para APIs REST |
-| [Spring Security](https://spring.io/projects/spring-security) | Autenticação e autorização |
-
-### Banco de Dados
-| Tecnologia | Descrição |
-|---|---|
-| [PostgreSQL](https://www.postgresql.org/) | Banco de dados relacional |
-
-### Documentação & Infra
-| Tecnologia | Descrição |
-|---|---|
-| [Swagger / OpenAPI](https://swagger.io/) | Documentação da API |
-| Git Flow | Estratégia de branching |
-
----
-
-## 🗂️ Estrutura do Banco de Dados
-
-Principais entidades:
-
-```
-usuarios
-participantes
-  ├── enderecos
-  ├── negocios
-  └── perfil_socioeconomico
-cursos
-inscricoes
-presenca
-```
-
----
-
-## 🔑 Requisitos Funcionais
-
-| Código | Requisito |
-|---|---|
-| RF01 | Cadastro de participantes |
-| RF02 | Login de usuários |
-| RF03 | Listagem de cursos disponíveis |
-| RF04 | Inscrição em cursos |
-| RF05 | Gerenciamento de cursos |
-| RF06 | Controle de vagas |
-| RF07 | Registro de presença |
-| RF08 | Dashboards administrativos |
-| RF09 | Armazenamento de dados socioeconômicos |
-| RF10 | Gerenciamento de inscrições |
-
----
-
-## ⚙️ Requisitos Não Funcionais
-
-| Código | Requisito |
-|---|---|
-| RNF01 | Interface responsiva |
-| RNF02 | Compatível com dispositivos móveis |
-| RNF03 | Autenticação segura |
-| RNF04 | Conformidade com a LGPD |
-| RNF05 | Boa usabilidade |
-| RNF06 | Arquitetura escalável |
-| RNF07 | API documentada |
-
----
-
-## 🔄 Fluxo Principal
-
-```
-Usuária acessa a plataforma
-        ↓
-Visualiza cursos disponíveis
-        ↓
-Seleciona um curso
-        ↓
-Realiza cadastro / login
-        ↓
-Efetua inscrição
-        ↓
-Admin acompanha inscrições
-        ↓
-Curso presencial acontece
-        ↓
-Admin registra presença
-        ↓
-Dashboard atualiza indicadores
-```
-
----
-
-## 📅 Roadmap de Desenvolvimento
-
-O projeto segue metodologia ágil com entregas semanais:
-
-| Semana | Foco | Entregas |
-|---|---|---|
-| 1 | Descoberta e organização | BRD, fluxos, wireframes, banco, backlog, arquitetura, definição visual, MVP |
-| 2 | Base do projeto | Auth, banco, entidades, setup Next.js, layout base, deploy dev, Git Flow, Swagger |
-| 3 | Cursos e inscrições | Listagem, detalhes, formulário de inscrição, CRUD cursos, controle de vagas |
-| 4 | Admin e dashboards | Gestão de participantes/inscrições, controle de presença, dashboard completo |
-| 5 | Refinamento e deploy | Responsividade, UX, LGPD, testes, deploy final, documentação |
-
----
-
-## ▶️ Como Executar Localmente
-
-### Pré-requisitos
-
-- Java 17+
-- Node.js 18+
-- PostgreSQL 15+
-
-### Backend
+Na raiz do projeto:
 
 ```bash
-# Clone o repositório
-git clone https://github.com/apontiacademy/pime-pe-bfd26re.git
-
-# Acesse a pasta do backend
-cd backend
-
-# Configure as variáveis de ambiente
 cp .env.example .env
-
-# Execute a aplicação
-./mvnw spring-boot:run
+sudo docker compose up --build -d
 ```
 
-### Frontend
+Se seu usuario tiver permissao para acessar o Docker sem `sudo`, pode rodar:
 
 ```bash
-# Acesse a pasta do frontend
-cd frontend
-
-# Instale as dependências
-npm install
-
-# Inicie em modo de desenvolvimento
-npm run dev
+docker compose up --build -d
 ```
 
-A aplicação estará disponível em `http://localhost:3000` e a API em `http://localhost:8080`.
+Servicos:
 
-A documentação Swagger estará acessível em `http://localhost:8080/swagger-ui.html`.
+| Servico | URL / porta | Observacao |
+|---|---:|---|
+| API | `http://localhost:8080` | Backend Spring Boot |
+| Swagger | `http://localhost:8080/swagger-ui.html` | Documentacao interativa |
+| OpenAPI JSON | `http://localhost:8080/v3/api-docs` | Especificacao da API |
+| PostgreSQL Docker | `localhost:5433` | Porta externa para DBeaver/pgAdmin |
+| PostgreSQL interno | `db:5432` | Usado pelo backend dentro do Docker |
 
----
+Credenciais padrao do banco Docker:
 
-## 🤝 Contribuição
+```text
+Database: sol
+User: postgres
+Password: postgres
+Porta local: 5433
+```
 
-> Por favor, siga o padrão de commits [Conventional Commits](https://www.conventionalcommits.org/pt-br/) e garanta que os testes estejam passando antes de abrir o PR.
+Comandos uteis:
 
----
+```bash
+# Ver containers
+sudo docker compose ps
 
-## 📚 Referências
+# Ver logs da API
+sudo docker compose logs -f backend
 
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 6023:2018**: Informação e documentação — Referências — Elaboração. Rio de Janeiro: ABNT, 2018.
+# Rebuild e subida em segundo plano
+sudo docker compose up --build -d
 
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 14724:2011**: Informação e documentação — Trabalhos acadêmicos — Apresentação. Rio de Janeiro: ABNT, 2011.
+# Parar os containers
+sudo docker compose down
 
----
+# Parar e apagar o volume do banco
+sudo docker compose down -v
+```
 
-## 📄 Licença
+## Testar a API
 
-Este projeto está sob a licença MIT.
+### Swagger
 
----
+Abra:
 
-<p align="center">Feito com 💛 para o empreendedorismo feminino</p>
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+Depois de fazer login, use o botao `Authorize` no Swagger e informe:
+
+```text
+Bearer {accessToken}
+```
+
+### Postman Automatizado
+
+Os arquivos ficam em [docs/postman](docs/postman):
+
+- [Collection automatizada](docs/postman/SOL_API_Automated.postman_collection.json)
+- [Environment local Docker](docs/postman/SOL_API_Automated.postman_environment.json)
+- [Guia do Postman](docs/postman/README.md)
+
+No Postman:
+
+1. Importe a collection.
+2. Importe o environment.
+3. Selecione `SOL API - Local Docker`.
+4. Rode a collection desde `00 - Reset automated data`.
+
+Via Newman:
+
+```bash
+newman run docs/postman/SOL_API_Automated.postman_collection.json \
+  -e docs/postman/SOL_API_Automated.postman_environment.json
+```
+
+## Admin de Desenvolvimento
+
+As migrations criam/corrigem um usuario admin para testes locais:
+
+```text
+Email: admin@sol.test
+Senha: password123
+```
+
+Esse usuario deve ser usado apenas no ambiente local de desenvolvimento.
+
+## Endpoints Principais
+
+Publicos:
+
+- `GET /api/v1/home`
+- `GET /api/v1/courses`
+- `GET /api/v1/courses/{id}`
+- `GET /api/v1/partners`
+- `GET /api/v1/testimonials`
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+
+Autenticados:
+
+- `GET /api/v1/users/me`
+- `POST /api/v1/users/me/participant-profile`
+- `PUT /api/v1/users/me/participant-profile`
+- `POST /api/v1/courses/{courseId}/enroll`
+- `POST /api/v1/enrollments/{enrollmentId}/questionnaire`
+
+Admin:
+
+- `GET /api/v1/admin/dashboard`
+- `POST /api/v1/admin/courses`
+- `PUT /api/v1/admin/courses/{id}`
+- `DELETE /api/v1/admin/courses/{id}`
+- `POST /api/v1/admin/partners`
+- `PUT /api/v1/admin/partners/{id}`
+- `DELETE /api/v1/admin/partners/{id}`
+- `POST /api/v1/admin/testimonials`
+- `PUT /api/v1/admin/testimonials/{id}`
+- `DELETE /api/v1/admin/testimonials/{id}`
+- `GET /api/v1/admin/enrollments`
+- `GET /api/v1/admin/courses/{courseId}/enrollments`
+- `GET /api/v1/admin/courses/{courseId}/enrollments/export`
+
+## Documentacao Detalhada
+
+- [Backend](backend/README.md): arquitetura do backend, fluxo de inscricao, variaveis, testes e endpoints.
+- [Postman](docs/postman/README.md): como importar e rodar a collection automatizada.
+- [Relatorio de cobertura](docs/COVERAGE_REPORT.md)
+- [Relatorio de auditoria](docs/AUDIT_REPORT.md)
+
+## Rodar Testes do Backend
+
+Em ambiente limpo via Docker:
+
+```bash
+sudo docker build --target test -t sol-backend-test ./backend
+```
+
+Sem Docker, com Java 21 configurado:
+
+```bash
+cd backend
+./mvnw test
+```
+
+## Estrutura
+
+```text
+.
+├── backend/                 # API Spring Boot
+├── docs/
+│   └── postman/             # Collection e environment do Postman
+├── docker-compose.yml       # API + PostgreSQL
+└── .env.example             # Variaveis locais de exemplo
+```
+
+## Licenca
+
+Este projeto esta sob a licenca MIT.

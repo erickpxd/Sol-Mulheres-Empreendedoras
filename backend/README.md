@@ -42,6 +42,38 @@ Uma usuaria pode responder questionarios diferentes para cursos diferentes. O qu
 
 ## Como Rodar Localmente
 
+### Com Docker
+
+Na raiz do repositório:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+A API sobe em:
+
+```text
+http://localhost:8080
+```
+
+Swagger:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+Comandos úteis:
+
+```bash
+docker compose up --build -d
+docker compose logs -f backend
+docker compose down
+docker compose down -v
+```
+
+### Sem Docker
+
 Entre na pasta do backend:
 
 ```bash
@@ -65,6 +97,62 @@ A API sobe em:
 ```text
 http://localhost:8080
 ```
+
+## Como Rodar os Testes
+
+Os testes atuais são unitários e não precisam do PostgreSQL rodando.
+
+### Sem Docker
+
+Use esta opção quando você já estiver com o Java local configurado e quiser feedback rápido.
+
+Entre na pasta do backend:
+
+```bash
+cd backend
+```
+
+Ative o JDK local do projeto:
+
+```bash
+source scripts/use-local-java.sh
+```
+
+Rode a suíte de testes:
+
+```bash
+./mvnw test
+```
+
+Para rodar testes, gerar o pacote `.jar` e validar cobertura com JaCoCo:
+
+```bash
+./mvnw verify
+```
+
+### Com Docker
+
+Use esta opção quando quiser testar em um ambiente limpo, sem depender do Java instalado na máquina.
+
+Na raiz do repositório:
+
+```bash
+docker build --target test -t sol-backend-test ./backend
+```
+
+O comando acima usa o estágio `test` do `Dockerfile`. Se algum teste falhar, o build falha.
+
+Se seu usuário não tiver permissão para acessar o Docker, rode com `sudo`:
+
+```bash
+sudo docker build --target test -t sol-backend-test ./backend
+```
+
+### Qual comando usar?
+
+- `./mvnw test`: mais rápido para desenvolvimento local.
+- `./mvnw verify`: melhor antes de entregar, porque também valida cobertura.
+- `docker build --target test ...`: melhor para confirmar que os testes passam em ambiente limpo.
 
 ## Variaveis de Ambiente
 
